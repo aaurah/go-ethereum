@@ -1,17 +1,33 @@
 # OrahChain CI / devnet exact steps (testnet only, no mainnet/sale/keys)
 
-## A. Activate CI in fork aaurah/go-ethereum (one-time, Parminder tap)
+## 0. Local CI now (no workflow permission needed)
+```bash
+cd ~/workspace/projects/orahchain
+bash scripts/ci_local.sh
+```
+Runs: full unit tests, genesis verify (demo + 88 mainnet-candidate,
+public addresses only), geth genesis conversion smoke for both allocs
+(88 allocs, exactly 6,300,000 ORAH, chainId 777001, 7 signers),
+candidate/demo zero-overlap check, shell + Python syntax, CI template
+parse, secret scan. No network, no secrets, no spend. This is the
+evidence to use until GitHub Actions is activated below.
+
+## A. Activate CI (one-time, Parminder tap — workflow permission blocker)
 Connector push to `.github/workflows/` is blocked 403 (no workflow scope),
-so CI is not active yet. Either:
-1. GitHub web UI: repo aaurah/go-ethereum -> branch orahchain-testnet ->
-   Add file -> Create new file -> path `.github/workflows/orahchain-ci.yml`
-   -> paste contents of `orahchain/ci/orahchain-ci.yml` -> Commit.
-2. Or grant the GitHub connector workflow permission, then Aura pushes it.
-Then: Actions tab -> orahchain-ci -> Run workflow / push to branch.
-Expected green: pinned tag v1.17.12 exists, `go vet ./orahchain/`,
-`make geth`, genesis smoke (chainId 777001, 88 allocs).
-Note: branch is from post-v1.17.12 master (see ../UPSTREAM.md); rebase
-onto tag v1.17.12 before any public testnet build.
+so Actions CI is not active yet in either repo. Templates are ready:
+- Fork `aaurah/go-ethereum`, branch `orahchain-testnet`:
+  copy `orahchain/ci/orahchain-ci.yml` to `.github/workflows/orahchain-ci.yml`
+  (GitHub web UI: Add file -> Create new file -> that path -> paste -> Commit).
+  Expected green: pinned tag v1.17.12 exists, `go vet ./orahchain/`,
+  `make geth`, genesis smoke (chainId 777001, 88 allocs).
+  Note: branch is from post-v1.17.12 master (see ../UPSTREAM.md); rebase
+  onto tag v1.17.12 before any public testnet build.
+- Repo `aaurah/OrahChain`, branch `main`:
+  copy `geth/ci/orahchain-repo-ci.yml` to
+  `.github/workflows/orahchain-repo-ci.yml` the same way.
+  Expected green: `bash scripts/ci_local.sh` passes on ubuntu-latest.
+- Or grant the GitHub connector workflow permission, then Aura pushes both.
+Then: Actions tab -> workflow -> Run workflow / push to branch.
 
 ## B. Local devnet (machine with geth built from fork)
 ```bash
@@ -24,15 +40,21 @@ python3 orahchain/scripts/rpc_health.py http://127.0.0.1:8545
 bash orahchain/scripts/devnet_down.sh
 ```
 devnet_up creates 7 local signer accounts in .devnet/ (gitignored,
-never commit/share), inits 7 datadirs, starts node1 only.
+never commit/share; random local password, chmod 600), inits 7 datadirs,
+starts node1 only, and waits for RPC health before reporting ready.
+Candidate dry-run (local signers, still devnet only, NOT mainnet):
+`ORAHCHAIN_DEVNET_ALLOC=$PWD/genesis/mainnet-candidate/genesis.json bash geth/scripts/devnet_up.sh`
 Multi-signer test: start nodes 2-7 manually (own --port, --bootnodes
 enode from .devnet/node1.log, own signer unlock), then re-check peers>0
-and block production with one signer stopped.
+and block production with one signer stopped. A node1-only run is not a
+7-signer network test. No geth/go/docker on the current Aura VM, so the
+live devnet run itself is operator-machine work; scripts + genesis
+conversion are validated locally by ci_local.sh.
 
 ## C. Python prototype tests (any machine)
 ```bash
 cd ~/workspace/projects/orahchain
-python3 -m unittest discover -s tests   # 58 tests at last verify
+python3 -m unittest discover -s tests   # 67 tests at last verify 2027-01-01
 python3 geth/scripts/build_geth_genesis.py \
   --alloc geth/config/alloc.devnet.json \
   --signers geth/validators/validators.example.json \

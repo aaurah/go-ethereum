@@ -27,3 +27,10 @@ Delete `.devnet/` to reset. Never copy it to chat/GitHub/cloud.
 `docker compose -f geth/devnet/docker-compose.yml up` (fork: `orahchain/devnet/docker-compose.yml`) runs one RPC node
 from the demo genesis (no signing). Pin GETH_IMAGE to a verified release
 tag/digest before any public use; `stable` is devnet convenience only.
+
+Candidate dry-run: `ORAHCHAIN_DEVNET_ALLOC=$PWD/genesis/mainnet-candidate/genesis.json bash geth/scripts/devnet_up.sh`
+uses the 88 candidate public addresses with LOCAL devnet signers only —
+still devnet, not a mainnet launch/original coins. devnet_up uses a
+random local password (chmod 600, in gitignored `.devnet/`), refuses to
+double-start node1, and waits for RPC health before reporting ready.
+Validate everything without geth: `bash scripts/ci_local.sh`.
