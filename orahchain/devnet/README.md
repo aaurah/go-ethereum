@@ -10,9 +10,11 @@ them with locally generated signer accounts, never committed.
 
 `devnet_up.sh` creates 7 local signer accounts + genesis and inits 7
 datadirs, but starts only node1 (signer 1, RPC 8545) — enough to
-produce blocks locally. Nodes 2-7 are started manually with their own
-ports/bootnodes for a multi-signer test; do not call a node1-only run
-a 7-signer network test.
+produce blocks locally. `bash geth/scripts/devnet_up_all.sh` then starts
+signers 2-7 (own ports/bootnode/unlock) and waits for peers>0;
+`devnet_down.sh` stops nodes 1-7. Do not call a node1-only run a
+7-signer network test, or one-machine signers independent validators.
+Independent-operator pack: `geth/validators/ONBOARDING.md`.
 ```bash
 # OrahChain repo layout:
 bash geth/scripts/devnet_up.sh

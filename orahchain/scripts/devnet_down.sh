@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-# Stop local devnet node1 (started by devnet_up.sh). Data kept in .devnet/.
+# Stop local devnet nodes 1-7 (devnet_up.sh + devnet_up_all.sh).
+# Data kept in .devnet/. Works in both repo layouts.
 set -uo pipefail; cd "$(dirname "$0")/../.."
-if [ -f .devnet/node1.pid ]; then
-  PID="$(cat .devnet/node1.pid)"
-  case "$PID" in ''|*[!0-9]*) echo "bad pid file, not killing anything" ;;
-    *) kill "$PID" 2>/dev/null && echo "stopped node1 pid $PID" || echo "node1 pid $PID not running" ;;
+STOPPED=0
+for i in 1 2 3 4 5 6 7; do
+  F=".devnet/node$i.pid"
+  [ -f "$F" ] || continue
+  PID="$(cat "$F")"
+  case "$PID" in ''|*[!0-9]*) echo "bad pid in $F, not killing anything" ;;
+    *) if kill "$PID" 2>/dev/null; then echo "stopped node$i pid $PID"; STOPPED=1;
+       else echo "node$i pid $PID not running"; fi ;;
   esac
-  rm -f .devnet/node1.pid
-else
-  echo "no .devnet/node1.pid - nothing to stop"
-fi
+  rm -f "$F"
+done
+[ "$STOPPED" = 1 ] || echo "no running devnet nodes found"
 echo "devnet stopped (data kept in .devnet/; delete folder to reset)"

@@ -44,19 +44,30 @@ never commit/share; random local password, chmod 600), inits 7 datadirs,
 starts node1 only, and waits for RPC health before reporting ready.
 Candidate dry-run (local signers, still devnet only, NOT mainnet):
 `ORAHCHAIN_DEVNET_ALLOC=$PWD/genesis/mainnet-candidate/genesis.json bash geth/scripts/devnet_up.sh`
-Multi-signer test: start nodes 2-7 manually (own --port, --bootnodes
-enode from .devnet/node1.log, own signer unlock), then re-check peers>0
-and block production with one signer stopped. A node1-only run is not a
-7-signer network test. No geth/go/docker on the current Aura VM, so the
+Multi-signer test: `bash geth/scripts/devnet_up_all.sh` starts signers
+2-7 (own ports/bootnode/signer unlock, pid files node2-7) and waits for
+node1 peers>0; then kill one signer and confirm blocks keep rising.
+`devnet_down.sh` stops nodes 1-7. A node1-only run is not a 7-signer
+network test, and 7 signers on one machine is not independent validators. No geth/go/docker on the current Aura VM, so the
 live devnet run itself is operator-machine work; scripts + genesis
 conversion are validated locally by ci_local.sh.
 
 ## C. Python prototype tests (any machine)
 ```bash
 cd ~/workspace/projects/orahchain
-python3 -m unittest discover -s tests   # 67 tests at last verify 2027-01-01
+python3 -m unittest discover -s tests   # 91 tests at last verify 2027-01-01
 python3 geth/scripts/build_geth_genesis.py \
   --alloc geth/config/alloc.devnet.json \
   --signers geth/validators/validators.example.json \
   --out /tmp/genesis.json               # 88 allocs, 6,300,000 ORAH
 ```
+
+## D. Validator onboarding (independent operators, testnet only)
+Pack: `geth/validators/ONBOARDING.md` (fork: `orahchain/validators/ONBOARDING.md`)
+— hardware, local key generation (keys never shared), public-data-only
+application (`application.example.json`, checked by
+`validate_onboarding.py` in the same scripts folder, placeholders/secrets rejected),
+join steps, ops/incident checklists, coordinator acceptance (>=7
+independent operators before any public-testnet validator claim).
+Mainnet NO-GO, no rewards promise; recruiting operators is Parminder's
+outreach decision, nothing here contacts anyone or spends anything.
