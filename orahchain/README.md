@@ -15,13 +15,13 @@ Testnet only. No mainnet, no coin sale, no keys in this repo.
 # 1. Fork go-ethereum on GitHub (separate repo, e.g. aaurah/go-ethereum),
 #    branch from a pinned release tag recorded in UPSTREAM.md.
 git clone https://github.com/aaurah/go-ethereum.git
-cd go-ethereum && git checkout <pinned-tag>
+cd go-ethereum && git checkout orahchain-testnet  # pinned upstream v1.17.12, see UPSTREAM.md
 make geth            # binary: build/bin/geth
 
 # 2. Build a demo/testnet genesis from public data only:
 cd ~/workspace/projects/orahchain
 python3 geth/scripts/build_geth_genesis.py \
-  --alloc genesis/genesis.json \
+  --alloc geth/config/alloc.devnet.json  # fork: orahchain/config/alloc.devnet.json \
   --signers geth/validators/validators.example.json \
   --out /tmp/orahchain-testnet-genesis.json
 

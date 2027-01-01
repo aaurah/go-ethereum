@@ -1,0 +1,29 @@
+name: orahchain-ci
+on:
+  push:
+    branches: [orahchain-testnet]
+  pull_request:
+    branches: [orahchain-testnet]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Verify pinned upstream tag exists
+        run: git ls-remote --tags https://github.com/ethereum/go-ethereum.git refs/tags/v1.17.12
+      - name: Vet OrahChain params package
+        run: go vet ./orahchain/
+      - name: Build geth
+        run: make geth
+      - name: Genesis builder smoke (public demo alloc only)
+        run: |
+          python3 orahchain/scripts/build_geth_genesis.py \
+            --alloc orahchain/config/alloc.devnet.json \
+            --signers orahchain/validators/validators.example.json \
+            --out /tmp/genesis.json
+          python3 -c "import json;g=json.load(open('/tmp/genesis.json'));assert g['config']['chainId']==777001;assert len(g['alloc'])==88;print('genesis ok',len(g['alloc']))"

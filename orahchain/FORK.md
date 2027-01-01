@@ -1,9 +1,10 @@
 # Fork repo scaffold
-Fork created by Parminder 2027-01-01: aaurah/go-ethereum (from
-ethereum/go-ethereum, master only). Branch: orahchain-testnet.
-Scaffold docs/config live under orahchain/ in this fork; source of truth
-for development remains aaurah/OrahChain geth/. Testnet only: no mainnet,
-no coin sale, no keys/seeds in this repo. Next: pin release tag in
-UPSTREAM.md, minimal params patch, CI build, local 7-signer devnet.
-Note: script examples in these docs use aaurah/OrahChain repo paths
-(geth/...) unless run from that repo.
+Fork created by Parminder 2027-01-01: `aaurah/go-ethereum` (from
+ethereum/go-ethereum). Branch `orahchain-testnet`, scaffold under
+`orahchain/` (mirrors `aaurah/OrahChain` `geth/`). Pinned upstream
+release `v1.17.12` — see UPSTREAM.md (rebase onto tag before public
+testnet build). CI: `.github/workflows/orahchain-ci.yml` in the fork.
+Devnet scripts are path-relative and work in both layouts:
+`bash orahchain/scripts/devnet_up.sh` (fork) or
+`bash geth/scripts/devnet_up.sh` (OrahChain repo).
+No keys/mainnet/sale.
