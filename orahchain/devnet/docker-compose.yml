@@ -1,0 +1,9 @@
+# Devnet RPC node only (demo genesis, no signing). Pin image before public use.
+services:
+  rpc:
+    image: ${GETH_IMAGE:-ethereum/client-go:stable}
+    command: ["--datadir","/data","--networkid","777001","--http","--http.addr","0.0.0.0","--http.port","8545","--http.api","eth,net,web3","--syncmode","full"]
+    ports: ["127.0.0.1:8545:8545"]
+    volumes: ["./genesis.devnet.json:/genesis.json:ro","devnet-data:/data"]
+    # first run: docker compose run rpc init /genesis.json  (datadir /data)
+volumes: {devnet-data: {}}

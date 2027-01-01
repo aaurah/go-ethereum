@@ -1,0 +1,1 @@
+{"method":"wallet_addEthereumChain","params":[{"blockExplorerUrls":["https://chain.orahdex.site/explorer"],"chainId":"0xbdb29","chainName":"OrahChain Testnet (devnet)","nativeCurrency":{"decimals":18,"name":"OrahChain","symbol":"ORAH"},"rpcUrls":["http://127.0.0.1:8545"]}]}

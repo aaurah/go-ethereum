@@ -1,0 +1,2 @@
+# Public bootnode enode URLs only (no keys). Fill after operators exist.
+# enode://<public-node-id>@<host>:30303

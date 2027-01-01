@@ -1,0 +1,49 @@
+{
+  "network": "orahchain-testnet-candidate",
+  "status": "testnet-only-not-mainnet-no-sale",
+  "chain_id": 777001,
+  "chain_id_hex": "0xbdb29",
+  "chain_id_registered": false,
+  "native_coin": {
+    "name": "OrahChain",
+    "symbol": "ORAH",
+    "decimals": 18,
+    "trademark_checked": false
+  },
+  "max_supply_orah": 21000000,
+  "founder_allocation_orah": 6300000,
+  "founder_wallets": 88,
+  "consensus": {
+    "testnet": "clique-poa",
+    "period_seconds": 2,
+    "epoch": 30000,
+    "signers": 7,
+    "mainnet_candidate": "BFT/PoS decision with auditor (QBFT or PoS fork), not Clique alone"
+  },
+  "gas_limit": 30000000,
+  "difficulty": "0x1",
+  "rpc": {
+    "public_apis": [
+      "eth",
+      "net",
+      "web3"
+    ],
+    "never_public": [
+      "personal",
+      "admin",
+      "debug"
+    ],
+    "rate_limited": true
+  },
+  "explorer": "Blockscout against geth RPC (planned)",
+  "gates": [
+    "audit",
+    "bug-bounty",
+    "au-legal",
+    "trademark",
+    "chain-id-registration",
+    "independent-validators",
+    "fresh-offline-public-addresses",
+    "vesting-multisig-onchain"
+  ]
+}

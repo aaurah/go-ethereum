@@ -1,0 +1,62 @@
+{
+  "network": "orahchain-testnet-candidate",
+  "warning": "EXAMPLE public registry - placeholder signer addresses, operators generate keys locally and share public address/enode only",
+  "validators": [
+    {
+      "index": 1,
+      "operator": "operator-1-example",
+      "signer_address": "0x0000000000000000000000000000000000000001",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 2,
+      "operator": "operator-2-example",
+      "signer_address": "0x0000000000000000000000000000000000000002",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 3,
+      "operator": "operator-3-example",
+      "signer_address": "0x0000000000000000000000000000000000000003",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 4,
+      "operator": "operator-4-example",
+      "signer_address": "0x0000000000000000000000000000000000000004",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 5,
+      "operator": "operator-5-example",
+      "signer_address": "0x0000000000000000000000000000000000000005",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 6,
+      "operator": "operator-6-example",
+      "signer_address": "0x0000000000000000000000000000000000000006",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    },
+    {
+      "index": 7,
+      "operator": "operator-7-example",
+      "signer_address": "0x0000000000000000000000000000000000000007",
+      "enode": "enode://<public-node-id>@<host>:30303",
+      "region": "example",
+      "commission_percent": 0
+    }
+  ]
+}
