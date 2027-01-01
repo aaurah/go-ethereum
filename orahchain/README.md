@@ -20,8 +20,9 @@ make geth            # binary: build/bin/geth
 
 # 2. Build a demo/testnet genesis from public data only:
 cd ~/workspace/projects/orahchain
+# OrahChain repo layout (fork: replace geth/ with orahchain/):
 python3 geth/scripts/build_geth_genesis.py \
-  --alloc geth/config/alloc.devnet.json  # fork: orahchain/config/alloc.devnet.json \
+  --alloc geth/config/alloc.devnet.json \
   --signers geth/validators/validators.example.json \
   --out /tmp/orahchain-testnet-genesis.json
 

@@ -6,7 +6,13 @@ signer placeholders (0x...01-07). Those placeholders have no known keys and
 cannot sign blocks — genesis-format proof only. A running devnet replaces
 them with locally generated signer accounts, never committed.
 
-## Run local 7-signer Clique devnet (operator machine, geth installed)
+## Run local Clique devnet (operator machine, geth installed)
+
+`devnet_up.sh` creates 7 local signer accounts + genesis and inits 7
+datadirs, but starts only node1 (signer 1, RPC 8545) — enough to
+produce blocks locally. Nodes 2-7 are started manually with their own
+ports/bootnodes for a multi-signer test; do not call a node1-only run
+a 7-signer network test.
 ```bash
 # OrahChain repo layout:
 bash geth/scripts/devnet_up.sh
@@ -18,6 +24,6 @@ Signer passwords/keystores stay in `.devnet/` (gitignored) on that machine.
 Delete `.devnet/` to reset. Never copy it to chat/GitHub/cloud.
 
 ## Docker alternative
-`docker compose -f geth/devnet/docker-compose.yml  # fork: orahchain/devnet/docker-compose.yml up` runs one RPC node
+`docker compose -f geth/devnet/docker-compose.yml up` (fork: `orahchain/devnet/docker-compose.yml`) runs one RPC node
 from the demo genesis (no signing). Pin GETH_IMAGE to a verified release
 tag/digest before any public use; `stable` is devnet convenience only.

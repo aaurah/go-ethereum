@@ -38,6 +38,8 @@ def main():
         addr = row["address"].lower()
         if not ADDR.match(addr):
             raise SystemExit(f"bad address {addr}")
+        if addr in alloc:
+            raise SystemExit(f"duplicate alloc address {addr}")
         wei = int(row["amount_base_units"]) * 10**10
         alloc[addr] = {"balance": str(wei)}
         total_wei += wei

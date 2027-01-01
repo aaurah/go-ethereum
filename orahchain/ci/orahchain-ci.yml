@@ -15,7 +15,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Verify pinned upstream tag exists
-        run: git ls-remote --tags https://github.com/ethereum/go-ethereum.git refs/tags/v1.17.12
+        run: test -n "$(git ls-remote --tags https://github.com/ethereum/go-ethereum.git refs/tags/v1.17.12)"
       - name: Vet OrahChain params package
         run: go vet ./orahchain/
       - name: Build geth
